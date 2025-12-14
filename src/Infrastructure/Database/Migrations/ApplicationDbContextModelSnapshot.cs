@@ -23,7 +23,7 @@ namespace Infrastructure.Database.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Domain.Todos.TodoItem", b =>
+            modelBuilder.Entity("Domain.Entities.Todos.TodoItem", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -51,11 +51,6 @@ namespace Infrastructure.Database.Migrations
                         .HasColumnType("bit")
                         .HasColumnName("is_completed");
 
-                    b.PrimitiveCollection<string>("Labels")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("labels");
-
                     b.Property<int>("Priority")
                         .HasColumnType("int")
                         .HasColumnName("priority");
@@ -73,7 +68,7 @@ namespace Infrastructure.Database.Migrations
                     b.ToTable("todo_items", "dbo");
                 });
 
-            modelBuilder.Entity("Domain.Users.User", b =>
+            modelBuilder.Entity("Domain.Entities.Users.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -110,9 +105,9 @@ namespace Infrastructure.Database.Migrations
                     b.ToTable("users", "dbo");
                 });
 
-            modelBuilder.Entity("Domain.Todos.TodoItem", b =>
+            modelBuilder.Entity("Domain.Entities.Todos.TodoItem", b =>
                 {
-                    b.HasOne("Domain.Users.User", null)
+                    b.HasOne("Domain.Entities.Users.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)

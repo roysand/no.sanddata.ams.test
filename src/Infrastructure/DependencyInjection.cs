@@ -91,8 +91,6 @@ public static class InfrastructureDependencyInjection
     {
         services.AddAuthorization();
 
-        services.AddScoped<PermissionProvider>();
-
         services.AddTransient<IAuthorizationHandler, PermissionAuthorizationHandler>();
 
         services.AddTransient<IAuthorizationPolicyProvider, PermissionAuthorizationPolicyProvider>();
